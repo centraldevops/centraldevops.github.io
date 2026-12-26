@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ferramentas de infraestrutura</title>
+<meta name="claude:search" content="Ferramentas gratuitas do K8sVision. Um simulador mostra, com navios de contêineres, o que acontece quando um nó do Kubernetes cai. Calculadoras de tamanho de cluster, sub-redes CIDR, cron, Secret em base64 e SLA.">
+<meta name="description" content="Simulador de queda de nó e calculadoras de cluster, CIDR, cron, Secret e SLA, direto no navegador.">
+<link rel="canonical" href="https://k8svision.com/ferramentas.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Ferramentas de infraestrutura">
+<meta property="og:description" content="Simulador de queda de nó e calculadoras de cluster, CIDR, cron, Secret e SLA, direto no navegador.">
+<meta property="og:url" content="https://k8svision.com/ferramentas.html">
+<meta property="og:image" content="https://k8svision.com/img/visao-geral.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/k8svision.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="ferramentas.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="faixa topo">
+  <a class="marca" href="index.html"><img src="img/k8svision.svg" alt="" width="34" height="34">K8sVision</a>
+  <nav aria-label="Principal"><a href="index.html#recursos">Recursos</a><a href="ferramentas.html" aria-current="page">Ferramentas</a><a href="index.html#duvidas">Dúvidas</a></nav>
+  <div class="conta"><a class="botao" href="index.html#baixar">Baixar grátis</a></div>
+</header>
+<main id="conteudo">
+<section class="porto" id="inicio">
+  <div class="faixa abertura">
+    <h1>Seu cluster aguenta perder um nó?</h1>
+    <p>Derrube um navio e veja para onde vão os pods. Logo abaixo, cinco calculadoras resolvem contas comuns de infraestrutura.</p>
+  </div>
+  <div class="faixa painel">
+    <p id="recado" aria-live="polite">Cada navio é um nó e cada contêiner é um pod. Clique num navio para derrubar o nó.</p>
+    <dl>
+      <div><dt>Nós prontos</dt><dd id="nNos">4 de 4</dd></div>
+      <div><dt>Em execução</dt><dd id="nPods">33</dd></div>
+      <div><dt>Pendentes</dt><dd id="nPend">0</dd></div>
+      <div><dt>Aguenta perder mais um?</dt><dd id="nFolga">Sim</dd></div>
+    </dl>
+  </div>
+  <div class="mar">
+    <div class="faixa frota" id="frota"></div>
+    <div class="cais"><div class="faixa"><span>Pods pendentes, sem nó com espaço</span><div id="cais"></div><button id="reiniciar" type="button">Recomeçar</button></div></div>
+  </div>
+</section>
+
+<section class="ferr" id="ferramentas">
+  <div class="faixa">
+    <h2>Calculadoras de infraestrutura</h2>
+    <p>As contas rodam no seu navegador. Nada do que você digita sai desta página.</p>
+    <div class="oficina">
+      <div class="abas" role="tablist" aria-label="Calculadoras">
+        <button role="tab" id="f-cluster" aria-controls="p-cluster" aria-selected="true">Tamanho do cluster</button>
+        <button role="tab" id="f-cidr" aria-controls="p-cidr" aria-selected="false" tabindex="-1">Sub-redes CIDR</button>
+        <button role="tab" id="f-cron" aria-controls="p-cron" aria-selected="false" tabindex="-1">Agenda cron</button>
+        <button role="tab" id="f-secret" aria-controls="p-secret" aria-selected="false" tabindex="-1">Secret em base64</button>
+        <button role="tab" id="f-sla" aria-controls="p-sla" aria-selected="false" tabindex="-1">Tempo fora por SLA</button>
+      </div>
+
+      <div class="painelf" role="tabpanel" id="p-cluster" aria-labelledby="f-cluster">
+        <form class="campos">
+          <label>Total de pods<input id="cPods" type="number" min="1" value="60" inputmode="numeric"></label>
+          <label>CPU por pod, em m<input id="cCpu" type="number" min="1" value="500" inputmode="numeric"></label>
+          <label>Memória por pod, em MiB<input id="cMem" type="number" min="1" value="1024" inputmode="numeric"></label>
+          <label>vCPU por nó<input id="cNCpu" type="number" min="1" value="8" inputmode="numeric"></label>
+          <label>Memória por nó, em GiB<input id="cNMem" type="number" min="1" value="32" inputmode="numeric"></label>
+          <label>Reserva do sistema, em %<input id="cSis" type="number" min="0" max="90" value="10" inputmode="numeric"></label>
+          <label>Nós que podem cair<input id="cFalha" type="number" min="0" value="1" inputmode="numeric"></label>
+          <label>Máximo de pods por nó<input id="cMax" type="number" min="1" value="110" inputmode="numeric"></label>
+        </form>
+        <output id="cRes" class="res"></output>
+        <p class="nota">Usa os requests e supõe pods iguais. DaemonSets entram na reserva do sistema.</p>
+      </div>
+
+      <div class="painelf" role="tabpanel" id="p-cidr" aria-labelledby="f-cidr" hidden>
+        <form class="campos">
+          <label>Rede IPv4<input id="rRede" value="10.20.0.0/16" autocomplete="off" spellcheck="false"></label>
+          <label>Dividir em sub-redes /<input id="rDiv" type="number" min="0" max="32" value="20" inputmode="numeric"></label>
+        </form>
+        <output id="rRes" class="res"></output>
+        <p class="nota">AWS e Azure reservam 5 endereços em cada sub-rede.</p>
+      </div>
+
+      <div class="painelf" role="tabpanel" id="p-cron" aria-labelledby="f-cron" hidden>
+        <form class="campos">
+          <label>Expressão de 5 campos<input id="kExp" value="*/15 8-18 * * 1-5" autocomplete="off" spellcheck="false"></label>
+          <label>Exemplos<select id="kEx"><option value="">Escolher</option><option value="0 3 * * *">Todo dia às 3h</option><option value="0 */6 * * *">A cada 6 horas</option><option value="30 2 1 * *">Dia 1 de cada mês, às 2h30</option><option value="0 22 * * 0">Domingo às 22h</option></select></label>
+        </form>
+        <output id="kRes" class="res"></output>
+        <p class="nota">Horários no fuso deste navegador. No CronJob, defina <code>timeZone</code>, senão vale o fuso do kube-controller-manager.</p>
+      </div>
+
+      <div class="painelf" role="tabpanel" id="p-secret" aria-labelledby="f-secret" hidden>
+        <form class="campos largo">
+          <label>Nome do Secret<input id="sNome" value="app-config" autocomplete="off" spellcheck="false"></label>
+          <label>Um CHAVE=valor por linha<textarea id="sKv" rows="4" spellcheck="false" autocomplete="off">DB_HOST=postgres.dados.svc
+DB_NAME=loja</textarea></label>
+        </form>
+        <div class="codigo"><button type="button" id="sCopiar">Copiar</button><pre id="sYaml"></pre></div>
+        <form class="campos largo"><label>Decodificar base64<input id="sB64" value="cG9zdGdyZXM=" autocomplete="off" spellcheck="false"></label></form>
+        <output id="sRes" class="res"></output>
+        <p class="nota">Base64 não é criptografia: quem lê o Secret lê o valor. Não guarde este YAML no Git.</p>
+      </div>
+
+      <div class="painelf" role="tabpanel" id="p-sla" aria-labelledby="f-sla" hidden>
+        <form class="campos">
+          <label>Disponibilidade, em %<input id="aPct" value="99,9" inputmode="decimal" autocomplete="off"></label>
+          <label>Serviços em série com o mesmo SLA<input id="aN" type="number" min="1" max="100" value="1" inputmode="numeric"></label>
+        </form>
+        <output id="aRes" class="res"></output>
+        <p class="nota">Mês de 30 dias e ano de 365. Serviços em série multiplicam as disponibilidades.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer><div class="faixa">
+  <div><a class="marca" href="index.html"><img src="img/k8svision.svg" alt="" width="34" height="34">K8sVision</a>
+  <p>Um produto da Central DevOps. Este site não usa cookies nem rastreadores. Kubernetes é marca registrada da The Linux Foundation, sem vínculo com o K8sVision.</p></div>
+  <ul><li><a href="index.html#recursos">Recursos</a></li><li><a href="index.html#baixar">Baixar</a></li><li><a href="ferramentas.html">Ferramentas</a></li></ul>
+  <ul><li><a href="https://github.com/centraldevops/k8sVision">Código no GitHub</a></li><li><a href="https://github.com/centraldevops/k8sVision/releases">Versões</a></li><li><a href="https://github.com/centraldevops/k8sVision/issues">Relatar um problema</a></li></ul>
+</div></footer>
+<script src="ferramentas.js"></script>
+</body>
+</html>
