@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>K8sVision</title>
-<meta name="claude:search" content="Página inicial do K8sVision, aplicativo de computador em português para gerenciar clusters Kubernetes, alternativa ao Lens. Mostra telas do app, recursos, downloads para Windows, macOS e Linux e dúvidas comuns.">
+<meta name="claude:search" content="Página inicial do K8sVision, aplicativo de computador em português para gerenciar clusters Kubernetes. Mostra telas do app, recursos, downloads para Windows, macOS e Linux e dúvidas comuns.">
 <meta name="description" content="Aplicativo de computador, em português, para acompanhar e operar clusters Kubernetes. Grátis para Windows, macOS e Linux.">
 <link rel="canonical" href="https://k8svision.com/">
 <meta property="og:type" content="website">
@@ -41,7 +41,7 @@
   <div><b>Nada para instalar no cluster</b><span>Basta o seu kubeconfig</span></div>
   <div><b>11 verificações de saúde</b><span>De nós a reservas de memória</span></div>
   <div><b>Kubeconfig no seu computador</b><span>Conexão direta com o cluster</span></div>
-  <div><b>Importa do Lens</b><span>Ou de um arquivo, ou colado</span></div>
+  <div><b>Vários clusters no mesmo app</b><span>Cole o kubeconfig ou abra o arquivo</span></div>
 </div>
 
 <section class="faixa banda" id="recursos">
@@ -93,11 +93,11 @@
   <ol class="passos">
     <li><b>Confira o arquivo</b>Compare o SHA-256 usando <code>Get-FileHash</code> no Windows, <code>shasum -a 256</code> no macOS ou <code>sha256sum</code> no Linux.</li>
     <li><b>Instale</b>O sistema pode alertar que falta assinatura digital. Se o macOS disser que o app está danificado, mova-o para Aplicativos e rode <code>xattr -cr /Applications/K8sVision.app</code>. No Linux, libere o AppImage com <code>chmod +x</code>.</li>
-    <li><b>Adicione um cluster</b>Clique no + ao lado de Clusters e cole um kubeconfig, abra um arquivo ou importe do Lens.</li>
+    <li><b>Adicione um cluster</b>Clique no + ao lado de Clusters e cole um kubeconfig ou abra um arquivo.</li>
   </ol>
 </div></section>
 
-<section class="faixa banda duvidas" id="duvidas"><h2>Dúvidas comuns</h2><div><details open><summary>Preciso criar uma conta?</summary><p>Não. A versão atual abre sem login. Basta baixar, instalar e adicionar um cluster.</p></details><details><summary>Preciso instalar algo no cluster?</summary><p>Não. O K8sVision usa seu kubeconfig e a API do Kubernetes. Os gráficos de uso dependem do metrics-server, e a área de segurança lê os relatórios do Trivy Operator, se ele estiver instalado. O shell no nó e a análise de memória do nó criam um pod temporário, sempre com a sua confirmação.</p></details><details><summary>Meu kubeconfig sai do computador?</summary><p>O K8sVision não envia o kubeconfig para servidores nossos. Ele fica guardado no seu computador, e o app se conecta direto ao endereço do seu cluster. Se você abrir um assistente de IA pelo app, os dados que ele consultar seguem as regras do fornecedor dele.</p></details><details><summary>Já uso o Lens. Como migro?</summary><p>Clique no + ao lado de Clusters e escolha importar do Lens. Também dá para colar um kubeconfig ou abrir um arquivo.</p></details><details><summary>Por que o sistema mostra um alerta ao instalar?</summary><p>Os instaladores ainda não têm assinatura digital. Compare o SHA-256 do arquivo com o que está nesta página e só continue se for igual.</p></details></div></section>
+<section class="faixa banda duvidas" id="duvidas"><h2>Dúvidas comuns</h2><div><details open><summary>Preciso criar uma conta?</summary><p>Não. A versão atual abre sem login. Basta baixar, instalar e adicionar um cluster.</p></details><details><summary>Preciso instalar algo no cluster?</summary><p>Não. O K8sVision usa seu kubeconfig e a API do Kubernetes. Os gráficos de uso dependem do metrics-server, e a área de segurança lê os relatórios do Trivy Operator, se ele estiver instalado. O shell no nó e a análise de memória do nó criam um pod temporário, sempre com a sua confirmação.</p></details><details><summary>Meu kubeconfig sai do computador?</summary><p>O K8sVision não envia o kubeconfig para servidores nossos. Ele fica guardado no seu computador, e o app se conecta direto ao endereço do seu cluster. Se você abrir um assistente de IA pelo app, os dados que ele consultar seguem as regras do fornecedor dele.</p></details><details><summary>Posso usar com mais de um cluster?</summary><p>Sim. Clique no + ao lado de Clusters para colar um kubeconfig ou abrir um arquivo, e repita para cada ambiente. Dá para escolher a cor e a ordem de cada cluster na barra lateral.</p></details><details><summary>Por que o sistema mostra um alerta ao instalar?</summary><p>Os instaladores ainda não têm assinatura digital. Compare o SHA-256 do arquivo com o que está nesta página e só continue se for igual.</p></details></div></section>
 </main>
 <footer><div class="faixa">
   <div><a class="marca" href="#conteudo"><img src="img/k8svision.svg" alt="" width="34" height="34">K8sVision</a>
