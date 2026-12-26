@@ -1,14 +1,19 @@
 {
 const $ = id => document.getElementById(id);
+// Textos em outros idiomas vêm de textos.js. Em português, a própria frase é o texto.
+const LINGUA = document.documentElement.lang, RAIZ = document.documentElement.dataset.raiz || '';
+const T = (s, ...v) => ((window.TEXTOS || {})[s] ?? s).replace(/\{(\d)\}/g, (_, i) => v[i]);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+
+document.addEventListener('click', e => { const m = document.querySelector('.idioma'); if (!m.contains(e.target)) m.open = false; });
 
 /* ---------- Telas do app ---------- */
 const abas = [...document.querySelectorAll('.telas [role=tab]')];
 const abrir = b => {
   abas.forEach(x => { x.setAttribute('aria-selected', x === b); x.tabIndex = x === b ? 0 : -1; });
-  $('telaM').srcset = `img/${b.dataset.img}-m.webp`;
-  $('telaImg').src = `img/${b.dataset.img}.webp`;
-  $('telaImg').alt = `Tela ${b.textContent} do K8sVision`;
+  $('telaM').srcset = `${RAIZ}img/${b.dataset.img}-m.webp`;
+  $('telaImg').src = `${RAIZ}img/${b.dataset.img}.webp`;
+  $('telaImg').alt = T('Tela {0} do K8sVision', b.textContent);
   $('telaTxt').textContent = b.dataset.txt;
   $('tela').setAttribute('aria-labelledby', b.id);
   $('telaImg').style.animation = 'none'; void $('telaImg').offsetWidth; $('telaImg').style.animation = '';
@@ -41,10 +46,11 @@ telas.addEventListener('focusin', parar);
 /* ---------- Versão e novidades, lidas do GitHub ---------- */
 const lancada = (versao, dia) => {
   const n = Math.max(0, Math.floor((Date.now() - new Date(dia)) / 864e5));
-  $('lancada').textContent = `Versão ${versao}, lançada ${n ? n === 1 ? 'ontem' : `há ${n} dias` : 'hoje'}.`;
+  $('lancada').textContent = n > 1 ? T('Versão {0}, lançada há {1} dias.', versao, n) : n ? T('Versão {0}, lançada ontem.', versao) : T('Versão {0}, lançada hoje.', versao);
 };
 lancada('0.4.3', $('lancada').dataset.dia);
-fetch('https://raw.githubusercontent.com/centraldevops/k8sVision/HEAD/CHANGELOG.md').then(r => r.ok ? r.text() : Promise.reject()).then(t => {
+// O histórico do app só existe em português.
+if (LINGUA === 'pt-BR') fetch('https://raw.githubusercontent.com/centraldevops/k8sVision/HEAD/CHANGELOG.md').then(r => r.ok ? r.text() : Promise.reject()).then(t => {
   const l = [...t.matchAll(/^## (\d+\.\d+\.\d+) — (\S+)\n([\s\S]*?)(?=^## |$(?![\s\S]))/gm)].slice(0, 3).map(([, v, d, c]) => [v, d, [...c.matchAll(/^- (.+)$/gm)].map(x => x[1].replace(/[*`]/g, '')).filter(x => !/\blens\b/i.test(x))]);
   if (l.length < 3 || l.some(x => !x[2].length)) return;
   const novo = (tag, txt) => { const e = document.createElement(tag); e.textContent = txt; return e; };
@@ -58,9 +64,9 @@ fetch('https://raw.githubusercontent.com/centraldevops/k8sVision/HEAD/CHANGELOG.
    os três sistemas têm instalador, para não misturar versões. */
 const REPO = 'centraldevops/k8sVision';
 const TIPOS = {
-  win: [['Instalador .exe', /^K8sVision-Setup-[\d.]+\.exe$/]],
+  win: [[T('Instalador .exe'), /^K8sVision-Setup-[\d.]+\.exe$/]],
   mac: [['Apple Silicon .dmg', /^K8sVision-[\d.]+-arm64\.dmg$/], ['Intel .dmg', /^K8sVision-[\d.]+-x64\.dmg$/]],
-  linux: [['AppImage', /^K8sVision-[\d.]+-x86_64\.AppImage$/], ['Pacote .deb', /^K8sVision-[\d.]+-amd64\.deb$/]]
+  linux: [['AppImage', /^K8sVision-[\d.]+-x86_64\.AppImage$/], [T('Pacote .deb'), /^K8sVision-[\d.]+-amd64\.deb$/]]
 };
 const ag = navigator.userAgent;
 const meu = /Android|iPhone|iPad/.test(ag) ? '' : /Windows/.test(ag) ? 'win' : /Mac OS X/.test(ag) ? 'mac' : /Linux/.test(ag) ? 'linux' : '';
@@ -69,7 +75,7 @@ const topo = () => {
   if (!meu) return;
   const l = document.querySelectorAll(`#so-${meu} a.botao`);
   $(`so-${meu}`).classList.add('meu');
-  $('baixarTopo').textContent = `Baixar para ${{ win: 'Windows', mac: 'macOS', linux: 'Linux' }[meu]}`;
+  $('baixarTopo').textContent = T('Baixar para {0}', { win: 'Windows', mac: 'macOS', linux: 'Linux' }[meu]);
   $('baixarTopo').href = l.length === 1 ? l[0].href : '#baixar';
 };
 topo();

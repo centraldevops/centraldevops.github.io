@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es" data-raiz="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K8sVision</title>
+<meta name="claude:search" content="Página de inicio de K8sVision en español. K8sVision es una aplicación de escritorio para gestionar clústeres de Kubernetes, con interfaz en portugués. Incluye una demostración animada de un clúster simulado, pantallas de la app, novedades, descargas para Windows, macOS y Linux y preguntas frecuentes.">
+<meta name="description" content="Aplicación de escritorio para supervisar y operar clústeres de Kubernetes. Gratis para Windows, macOS y Linux. Interfaz de la app en portugués.">
+<link rel="canonical" href="https://k8svision.com/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://k8svision.com/">
+<link rel="alternate" hreflang="en" href="https://k8svision.com/en/">
+<link rel="alternate" hreflang="es" href="https://k8svision.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://k8svision.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="K8sVision">
+<meta property="og:description" content="Aplicación de escritorio para supervisar y operar clústeres de Kubernetes. Gratis para Windows, macOS y Linux. Interfaz de la app en portugués.">
+<meta property="og:url" content="https://k8svision.com/es/">
+<meta property="og:image" content="https://k8svision.com/img/visao-geral.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../img/k8svision.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css?v=d91d54de">
+</head>
+<body>
+<a class="pular" href="#conteudo">Saltar al contenido</a>
+<header class="faixa topo">
+  <a class="marca" href="#conteudo"><img src="../img/k8svision.svg" alt="" width="34" height="34">K8sVision</a>
+  <nav aria-label="Principal"><a href="#recursos">Funciones</a><a href="herramientas.html">Herramientas</a><a href="#duvidas">Dudas</a></nav>
+  <details class="idioma"><summary aria-label="Idioma: Español">ES</summary><div><a href="../index.html" lang="pt-BR" hreflang="pt-BR">Português</a><a href="../en/index.html" lang="en" hreflang="en">English</a><a href="../es/index.html" lang="es" hreflang="es" aria-current=true>Español</a></div></details><div class="conta"><a class="botao" href="#baixar">Descargar gratis</a></div>
+</header>
+<main id="conteudo">
+<section class="heroi">
+  <div class="faixa">
+    <div class="chamada">
+      <h1>Administra tus clústeres de Kubernetes en una sola ventana</h1>
+      <div><p>K8sVision muestra qué está mal, dónde está y cuánto espacio queda. Después te deja corregirlo ahí mismo.</p>
+      <div class="acoes"><a class="botao branco" id="baixarTopo" href="#baixar">Descargar gratis</a><a class="botao fio" href="#recursos">Ver funciones</a></div>
+      <small>Windows, macOS y Linux. Sin registro. Interfaz de la app en portugués. <span id="lancada" data-dia="2026-12-22">Versión 0.4.3, del 22/12/2026.</span></small></div>
+    </div>
+    <div class="janela"><div class="demo" id="demo"></div><noscript><img src="../img/visao-geral.webp" width="2160" height="1350" alt="Vista general de K8sVision con salud del clúster, CPU, memoria, pods y matriz de nodos"></noscript>
+    <p class="nota-demo">Demostración inspirada en la app, con datos simulados y tiempo acelerado.</p></div>
+  </div>
+</section>
+<div class="faixa fatos">
+  <div><b>Nada que instalar en el clúster</b><span>Basta con tu kubeconfig</span></div>
+  <div><b>11 comprobaciones de salud</b><span>De nodos a reservas de memoria</span></div>
+  <div><b>Kubeconfig en tu computadora</b><span>Conexión directa con el clúster</span></div>
+  <div><b>Varios clústeres en la misma app</b><span>Pega el kubeconfig o abre el archivo</span></div>
+</div>
+
+<section class="faixa banda" id="recursos">
+  <h2>De la alerta a la causa, sin cambiar de herramienta</h2>
+  <div class="causa">
+    <article><div><h3>Comprueba si el clúster está bien y si aguanta perder un nodo</h3><p>La app revisa la presión de memoria y disco, los pods pendientes, las reservas y los limits. En vez de una lista de métricas, recibes una respuesta y su motivo.</p></div>
+      <div class="quadro"><div class="q-topo"><div class="q-anel"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.915"/><circle id="qAnel" cx="18" cy="18" r="15.915" pathLength="100"/></svg><b id="qNota">11/11</b></div><p id="qTexto"></p><button type="button" id="qQueda">Tumbar un nodo</button></div><ul id="qChecks"></ul></div></article>
+    <article><div><h3>Encuentra la aplicación que consume de más</h3><p>Cada aplicación muestra tecnología, consumo, reinicios y OOMKilled. En Java, K8sVision lee heap, GC y threads directamente del pod, sin necesidad de Prometheus.</p></div>
+      <div class="quadro"><div id="qApps"></div></div></article>
+    <article><div><h3>Entra en el nodo y mira quién ocupa la memoria</h3><p>Compara los nodos lado a lado, abre el detalle y mira qué pods pesan más y cuánto uso queda fuera de ellos. Desde ahí haces cordon, drain o abres un shell.</p></div>
+      <div class="quadro"><div id="qNos" role="group" aria-label="Elegir el nodo"></div><ul id="qMem"></ul><p id="qTotal"></p></div></article>
+  </div>
+</section>
+
+<section class="ia banda"><div class="faixa">
+  <div><h2>Tu asistente de IA, con el contexto del clúster</h2><p class="intro">Abre la herramienta que ya usas en un panel junto a la app. Un servidor MCP local le permite listar recursos y leer YAML, logs y eventos. Viene apagado, y solo tú lo enciendes.</p><ul class="chips"><li>Claude Code</li><li>GitHub Copilot CLI</li><li>Codex CLI</li><li>Gemini CLI</li><li>OpenCode</li></ul></div>
+  <div class="papo"><div><span>Ejemplo ilustrativo</span><button type="button" id="repetir">Repetir</button></div>
+    <div id="papo"><p class="eu"><span data-digita="¿Por qué se reinició catalogo?">¿Por qué se reinició catalogo?</span></p><p>Consultando <code>listar_eventos</code></p><p>Consultando <code>ler_yaml</code></p><p>Consultando <code>ler_logs</code></p><p>El contenedor superó el limit de memoria y fue terminado (OOMKilled). El heap máximo de Java está en 2 GiB, pero el limit del pod es de 1,5 GiB.</p><p>Reduce <code>-Xmx</code> o aumenta el limit del Deployment.</p></div></div>
+</div></section>
+
+<section class="faixa banda">
+  <h2>Conoce la app por dentro</h2>
+  <div class="telas">
+    <div class="abas" role="tablist" aria-label="Pantallas de K8sVision">
+      <button role="tab" type="button" id="t-aplicacoes" aria-controls="tela" aria-selected="true" data-img="aplicacoes" data-txt="Tecnología, consumo y reinicios de cada aplicación, separados por namespace.">Aplicaciones</button><button role="tab" type="button" id="t-nos" aria-controls="tela" aria-selected="false" tabindex=-1 data-img="nos" data-txt="Uso de CPU y memoria, roles, taints, condiciones y acciones de cordon y drain.">Nodos</button><button role="tab" type="button" id="t-pods" aria-controls="tela" aria-selected="false" tabindex=-1 data-img="pods" data-txt="Filtro, ordenación y selección múltiple, con logs, shell y port-forward.">Pods</button>
+    </div>
+    <figure id="tela" role="tabpanel" aria-labelledby="t-aplicacoes">
+      <picture><source id="telaM" media="(max-width:600px)" srcset="../img/aplicacoes-m.webp"><img id="telaImg" src="../img/aplicacoes.webp" loading="lazy" alt="Pantalla Aplicaciones de K8sVision"></picture>
+      <figcaption><span id="telaTxt">Tecnología, consumo y reinicios de cada aplicación, separados por namespace.</span><small>Pantallas de la versión 0.4.0 en un clúster de demostración, en portugués</small></figcaption>
+    </figure>
+  </div>
+  <div class="lista">
+    <div><h3>Operar</h3><ul><li>Escalar, reiniciar y eliminar workloads</li><li>Editar YAML y aplicarlo en el clúster</li><li>Crear recursos a partir de plantillas</li><li>Cordon, uncordon y drain de nodos</li></ul></div>
+    <div><h3>Investigar</h3><ul><li>Logs en tiempo real, con búsqueda y descarga</li><li>Shell en el pod y en el nodo</li><li>Eventos y alertas por severidad</li><li>Port-forward con un clic</li></ul></div>
+    <div><h3>Entregar</h3><ul><li>Releases, charts y repositorios de Helm</li><li>Upgrade, rollback e historial</li><li>Ejecución inmediata de CronJobs</li><li>Terminal con kubectl y helm en el clúster correcto</li></ul></div>
+    <div><h3>Configurar</h3><ul><li>ConfigMaps y Secrets con edición por clave</li><li>Ingress, Gateway API y NetworkPolicies</li><li>Volúmenes y StorageClasses</li><li>Recursos personalizados (CRDs)</li></ul></div>
+    <div><h3>Proteger</h3><ul><li>Vulnerabilidades de las imágenes</li><li>Fallos de configuración</li><li>Permisos de RBAC</li><li>Secretos expuestos, sin mostrar el valor</li></ul></div>
+    <div><h3>Ir más rápido</h3><ul><li>Paleta de comandos con Ctrl+K</li><li>Varios clústeres, con color y orden propios</li><li>Acciones en lote en las tablas</li><li>Filtro, ordenación y elección de columnas</li></ul></div>
+  </div>
+</section>
+
+<section class="novas banda"><div class="faixa"><h2>Novedades de la app</h2><div class="notas" id="notas"><article><h3>0.4.3</h3><time>22/12/2026</time><ul><li>Pods que más CPU o memoria consumen en cada nodo</li><li>Análisis de la memoria del servidor</li><li>Orden y color propios para cada clúster</li></ul></article><article><h3>0.4.2</h3><time>22/12/2026</time><ul><li>Edición de Secrets clave por clave</li><li>Menú del clúster justo debajo del clúster conectado</li></ul></article><article><h3>0.4.1</h3><time>21/12/2026</time><ul><li>Instaladores para Windows, macOS y Linux</li></ul></article></div></div></section>
+
+<section class="baixar banda" id="baixar"><div class="faixa">
+  <h2>Descarga K8sVision <span id="versao">0.4.3</span></h2>
+  <p class="intro">Los archivos vienen de la <a href="https://github.com/centraldevops/k8sVision/releases">página de versiones en GitHub</a>.</p>
+  <div class="sistemas">
+    <div id="so-win"><h3>Windows</h3><p>Windows 10 y 11 de 64 bits. Se puede instalar sin acceso de administrador.</p><div class="arqs"><a class="botao" href="https://github.com/centraldevops/k8sVision/releases/download/v0.4.3/K8sVision-Setup-0.4.3.exe">Instalador .exe, 126 MB</a></div><details><summary>Comprobar el SHA-256</summary><p>Instalador .exe<br><code>991800ad25a4cc410b32204453913878c788d0dc5bc0366464c16790d1c10277</code></p></details></div>
+    <div id="so-mac"><h3>macOS</h3><p>Versión experimental, aún sin probar en un Mac.</p><div class="arqs"><a class="botao" href="https://github.com/centraldevops/k8sVision/releases/download/v0.4.3/K8sVision-0.4.3-arm64.dmg">Apple Silicon .dmg, 128 MB</a><a class="botao" href="https://github.com/centraldevops/k8sVision/releases/download/v0.4.3/K8sVision-0.4.3-x64.dmg">Intel .dmg, 132 MB</a></div><details><summary>Comprobar el SHA-256</summary><p>Apple Silicon .dmg<br><code>e53eea43d0696ed9c9ed939875f6bdafe15bc36d75971a8b3ab732040bc16465</code></p><p>Intel .dmg<br><code>d4c9683f69d6eb1b9dfd8ef5c9965f0898845d3f46df51a259ef08f9f69de250</code></p></details></div>
+    <div id="so-linux"><h3>Linux</h3><p>AppImage para cualquier distribución y .deb para Debian y Ubuntu, en 64 bits.</p><div class="arqs"><a class="botao" href="https://github.com/centraldevops/k8sVision/releases/download/v0.4.3/K8sVision-0.4.3-x86_64.AppImage">AppImage, 134 MB</a><a class="botao" href="https://github.com/centraldevops/k8sVision/releases/download/v0.4.3/K8sVision-0.4.3-amd64.deb">Paquete .deb, 106 MB</a></div><details><summary>Comprobar el SHA-256</summary><p>AppImage<br><code>1e79e38fc7de13ca27902c3b81271428665f177aef60be68438f03ec48c90c1c</code></p><p>Paquete .deb<br><code>c4a1f383ce0c9b0a70215c6ebd228fbcbf1c3b9d90e167aaa1d214edaaa951bd</code></p></details></div>
+  </div>
+  <ol class="passos">
+    <li><b>Comprueba el archivo</b>Compara el SHA-256 usando <code>Get-FileHash</code> en Windows, <code>shasum -a 256</code> en macOS o <code>sha256sum</code> en Linux.</li>
+    <li><b>Instala</b>El sistema puede avisar de que falta la firma digital. Si macOS dice que la app está dañada, muévela a Aplicaciones y ejecuta <code>xattr -cr /Applications/K8sVision.app</code>. En Linux, da permiso al AppImage con <code>chmod +x</code>.</li>
+    <li><b>Añade un clúster</b>Haz clic en el + junto a Clusters y pega un kubeconfig o abre un archivo.</li>
+  </ol>
+</div></section>
+
+<section class="faixa banda duvidas" id="duvidas"><h2>Preguntas frecuentes</h2><div><details open><summary>¿Necesito crear una cuenta?</summary><p>No. La versión actual se abre sin iniciar sesión. Solo descárgala, instálala y añade un clúster.</p></details><details><summary>¿Necesito instalar algo en el clúster?</summary><p>No. K8sVision usa tu kubeconfig y la API de Kubernetes. Los gráficos de uso dependen de metrics-server, y el área de seguridad lee los informes de Trivy Operator, si está instalado. El shell en el nodo y el análisis de memoria del nodo crean un pod temporal, siempre con tu confirmación.</p></details><details><summary>¿Mi kubeconfig sale de mi computadora?</summary><p>K8sVision no envía el kubeconfig a servidores nuestros. Se guarda en tu computadora, y la app se conecta directamente a la dirección de tu clúster. Si abres un asistente de IA desde la app, los datos que consulte siguen las reglas de su proveedor.</p></details><details><summary>¿Puedo usarlo con más de un clúster?</summary><p>Sí. Haz clic en el + junto a Clusters para pegar un kubeconfig o abrir un archivo, y repite para cada entorno. Puedes elegir el color y el orden de cada clúster en la barra lateral.</p></details><details><summary>¿Por qué el sistema muestra una alerta al instalar?</summary><p>Los instaladores aún no tienen firma digital. Compara el SHA-256 del archivo con el que aparece en esta página y continúa solo si es igual.</p></details></div></section>
+</main>
+<footer><div class="faixa">
+  <div><a class="marca" href="#conteudo"><img src="../img/k8svision.svg" alt="" width="34" height="34">K8sVision</a>
+  <p>Un producto de Central DevOps. Este sitio no usa cookies ni rastreadores. Kubernetes es una marca registrada de The Linux Foundation, sin vínculo con K8sVision.</p></div>
+  <ul><li><a href="#recursos">Funciones</a></li><li><a href="#baixar">Descargar</a></li><li><a href="herramientas.html">Herramientas</a></li></ul>
+  <ul><li><a href="https://github.com/centraldevops/k8sVision">Código en GitHub</a></li><li><a href="https://github.com/centraldevops/k8sVision/releases">Versiones</a></li><li><a href="https://github.com/centraldevops/k8sVision/issues">Informar de un problema</a></li></ul>
+</div></footer>
+<script src="textos.js?v=86af659b"></script>
+<script src="../site.js?v=e7c26f5e"></script>
+<script src="../vivo.js?v=343f8e15"></script>
+</body>
+</html>
