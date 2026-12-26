@@ -11,17 +11,47 @@ const abrir = b => {
   $('telaImg').alt = `Tela ${b.textContent} do K8sVision`;
   $('telaTxt').textContent = b.dataset.txt;
   $('tela').setAttribute('aria-labelledby', b.id);
+  $('telaImg').style.animation = 'none'; void $('telaImg').offsetWidth; $('telaImg').style.animation = '';
 };
 abas.forEach((b, i) => {
-  b.addEventListener('click', () => abrir(b));
+  b.addEventListener('click', () => { parar(); abrir(b); });
   b.addEventListener('keydown', e => {
     const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (!d) return;
     e.preventDefault();
+    parar();
     const p = abas[(i + d + abas.length) % abas.length];
     abrir(p); p.focus();
   });
 });
+
+// As telas passam sozinhas enquanto a seção está à vista. Qualquer interação interrompe.
+const telas = document.querySelector('.telas');
+let giro;
+const parar = () => { telas.classList.remove('gira'); clearInterval(giro); vigia.disconnect(); };
+const vigia = new IntersectionObserver(([e]) => {
+  clearInterval(giro);
+  telas.classList.toggle('gira', e.isIntersecting);
+  if (e.isIntersecting) giro = setInterval(() => abrir(abas[(abas.findIndex(x => x.getAttribute('aria-selected') === 'true') + 1) % abas.length]), 6000);
+}, { threshold: .4 });
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) vigia.observe(telas);
+telas.addEventListener('pointerdown', parar);
+telas.addEventListener('focusin', parar);
+
+/* ---------- Versão e novidades, lidas do GitHub ---------- */
+const lancada = (versao, dia) => {
+  const n = Math.max(0, Math.floor((Date.now() - new Date(dia)) / 864e5));
+  $('lancada').textContent = `Versão ${versao}, lançada ${n ? n === 1 ? 'ontem' : `há ${n} dias` : 'hoje'}.`;
+};
+lancada('0.4.3', $('lancada').dataset.dia);
+fetch('https://raw.githubusercontent.com/centraldevops/k8sVision/HEAD/CHANGELOG.md').then(r => r.ok ? r.text() : Promise.reject()).then(t => {
+  const l = [...t.matchAll(/^## (\d+\.\d+\.\d+) — (\S+)\n([\s\S]*?)(?=^## |$(?![\s\S]))/gm)].slice(0, 3).map(([, v, d, c]) => [v, d, [...c.matchAll(/^- (.+)$/gm)].map(x => x[1].replace(/[*`]/g, '')).filter(x => !/\blens\b/i.test(x))]);
+  if (l.length < 3 || l.some(x => !x[2].length)) return;
+  const novo = (tag, txt) => { const e = document.createElement(tag); e.textContent = txt; return e; };
+  // Só troca quando há versão mais nova que as escritas na página.
+  if (l[0][0] === $('notas').querySelector('h3').textContent) return;
+  $('notas').replaceChildren(...l.map(([v, d, itens]) => { const a = document.createElement('article'), u = document.createElement('ul'); u.append(...itens.slice(0, 3).map(x => novo('li', x))); a.append(novo('h3', v), novo('time', d), u); return a; }));
+}).catch(() => {});
 
 /* ---------- Downloads ----------
    A página já traz a 0.4.3. A última release do GitHub atualiza os links, mas só quando
@@ -55,6 +85,7 @@ fetch(`https://api.github.com/repos/${REPO}/releases/latest`).then(r => r.ok ? r
     $(`so-${so}`).querySelectorAll('details p').forEach((p, i) => { p.querySelector('code').textContent = l[i].sha; });
   }
   $('versao').textContent = v.tag_name.replace(/^v/, '');
+  lancada(v.tag_name.replace(/^v/, ''), v.published_at);
   topo();
 }).catch(() => {});
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>K8sVision</title>
-<meta name="claude:search" content="Página inicial do K8sVision, aplicativo de computador em português para gerenciar clusters Kubernetes. Mostra telas do app, recursos, downloads para Windows, macOS e Linux e dúvidas comuns.">
+<meta name="claude:search" content="Página inicial do K8sVision, aplicativo de computador em português para gerenciar clusters Kubernetes. Traz uma demonstração animada e clicável de um cluster simulado, telas do app, novidades, downloads para Windows, macOS e Linux e dúvidas comuns.">
 <meta name="description" content="Aplicativo de computador, em português, para acompanhar e operar clusters Kubernetes. Grátis para Windows, macOS e Linux.">
 <link rel="canonical" href="https://k8svision.com/">
 <meta property="og:type" content="website">
@@ -32,9 +32,10 @@
       <h1>Administre seus clusters Kubernetes numa só janela</h1>
       <div><p>O K8sVision mostra o que está errado, onde está e quanto espaço sobra. Depois deixa você corrigir ali mesmo, em português.</p>
       <div class="acoes"><a class="botao branco" id="baixarTopo" href="#baixar">Baixar grátis</a><a class="botao fio" href="#recursos">Ver recursos</a></div>
-      <small>Windows, macOS e Linux. Sem cadastro.</small></div>
+      <small>Windows, macOS e Linux. Sem cadastro. <span id="lancada" data-dia="2026-12-22">Versão 0.4.3, de 22/12/2026.</span></small></div>
     </div>
-    <div class="janela"><picture><source media="(max-width:600px)" srcset="img/visao-geral-m.webp" width="856" height="472"><img src="img/visao-geral.webp" width="2160" height="1350" alt="Visão geral do K8sVision com saúde do cluster, CPU, memória, pods e matriz de nós" fetchpriority="high"></picture></div>
+    <div class="janela"><div class="demo" id="demo"></div><noscript><img src="img/visao-geral.webp" width="2160" height="1350" alt="Visão geral do K8sVision com saúde do cluster, CPU, memória, pods e matriz de nós"></noscript>
+    <p class="nota-demo">Demonstração inspirada no app, com dados simulados e tempo acelerado.</p></div>
   </div>
 </section>
 <div class="faixa fatos">
@@ -48,17 +49,18 @@
   <h2>Do alerta até a causa, sem trocar de ferramenta</h2>
   <div class="causa">
     <article><div><h3>Saiba se o cluster está bem e se aguenta perder um nó</h3><p>O app confere pressão de memória e disco, pods pendentes, reservas e limits. Em vez de uma lista de métricas, você recebe uma resposta e o motivo dela.</p></div>
-      <div class="quadro"><img src="img/saude.webp" width="856" height="418" loading="lazy" alt="Cartão de saúde com 10 de 11 verificações aprovadas, ao lado do uso de CPU"></div></article>
+      <div class="quadro"><div class="q-topo"><div class="q-anel"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.915"/><circle id="qAnel" cx="18" cy="18" r="15.915" pathLength="100"/></svg><b id="qNota">11/11</b></div><p id="qTexto"></p><button type="button" id="qQueda">Derrubar um nó</button></div><ul id="qChecks"></ul></div></article>
     <article><div><h3>Encontre a aplicação que está consumindo demais</h3><p>Cada aplicação mostra tecnologia, consumo, reinícios e OOMKilled. Em Java, o K8sVision lê heap, GC e threads direto do pod, sem precisar de Prometheus.</p></div>
-      <div class="quadro"><img src="img/apps.webp" width="856" height="225" loading="lazy" alt="Consumo das aplicações busca e carrinho"><img src="img/apps2.webp" width="856" height="225" loading="lazy" alt="Consumo das aplicações catalogo e vitrine, com catalogo acima da memória reservada"></div></article>
+      <div class="quadro"><div id="qApps"></div></div></article>
     <article><div><h3>Desça até o nó e veja quem ocupa a memória</h3><p>Compare os nós lado a lado, abra o detalhe e veja quais pods pesam mais e quanto do uso está fora deles. Dali você faz cordon, drain ou abre um shell.</p></div>
-      <div class="quadro"><img src="img/matriz.webp" width="834" height="422" loading="lazy" alt="Matriz de nós, com o worker-02 marcado por usar memória acima do reservado"></div></article>
+      <div class="quadro"><div id="qNos" role="group" aria-label="Escolher o nó"></div><ul id="qMem"></ul><p id="qTotal"></p></div></article>
   </div>
 </section>
 
 <section class="ia banda"><div class="faixa">
-  <div><h2>Seu assistente de IA, com o contexto do cluster</h2><p class="intro">Abra a ferramenta que você já usa num painel ao lado do app. Um servidor MCP local permite que ela liste recursos e leia YAML, logs e eventos. Ele vem desligado, e só você liga.</p></div>
-  <ul><li><b>Claude Code</b><span>Anthropic</span></li><li><b>GitHub Copilot CLI</b><span>GitHub</span></li><li><b>Codex CLI</b><span>OpenAI</span></li><li><b>Gemini CLI</b><span>Google</span></li><li><b>OpenCode</b><span>Código aberto</span></li></ul>
+  <div><h2>Seu assistente de IA, com o contexto do cluster</h2><p class="intro">Abra a ferramenta que você já usa num painel ao lado do app. Um servidor MCP local permite que ela liste recursos e leia YAML, logs e eventos. Ele vem desligado, e só você liga.</p><ul class="chips"><li>Claude Code</li><li>GitHub Copilot CLI</li><li>Codex CLI</li><li>Gemini CLI</li><li>OpenCode</li></ul></div>
+  <div class="papo"><div><span>Exemplo ilustrativo</span><button type="button" id="repetir">Repetir</button></div>
+    <div id="papo"><p class="eu"><span data-digita="Por que o catalogo reiniciou?">Por que o catalogo reiniciou?</span></p><p>Consultando <code>listar_eventos</code></p><p>Consultando <code>ler_yaml</code></p><p>Consultando <code>ler_logs</code></p><p>O contêiner passou do limit de memória e foi encerrado (OOMKilled). O heap máximo do Java está em 2 GiB, mas o limit do pod é de 1,5 GiB.</p><p>Reduza o <code>-Xmx</code> ou aumente o limit do Deployment.</p></div></div>
 </div></section>
 
 <section class="faixa banda">
@@ -81,6 +83,8 @@
     <div><h3>Ir mais rápido</h3><ul><li>Paleta de comandos com Ctrl+K</li><li>Vários clusters, com cor e ordem próprias</li><li>Ações em lote nas tabelas</li><li>Filtro, ordenação e escolha de colunas</li></ul></div>
   </div>
 </section>
+
+<section class="novas banda"><div class="faixa"><h2>Novidades do app</h2><div class="notas" id="notas"><article><h3>0.4.3</h3><time>22/12/2026</time><ul><li>Pods que mais consomem CPU ou memória em cada nó</li><li>Análise da memória do servidor</li><li>Ordem e cor próprias para cada cluster</li></ul></article><article><h3>0.4.2</h3><time>22/12/2026</time><ul><li>Edição de Secrets chave por chave</li><li>Menu do cluster logo abaixo do cluster conectado</li></ul></article><article><h3>0.4.1</h3><time>21/12/2026</time><ul><li>Instaladores para Windows, macOS e Linux</li></ul></article></div></div></section>
 
 <section class="baixar banda" id="baixar"><div class="faixa">
   <h2>Baixe o K8sVision <span id="versao">0.4.3</span></h2>
@@ -106,5 +110,6 @@
   <ul><li><a href="https://github.com/centraldevops/k8sVision">Código no GitHub</a></li><li><a href="https://github.com/centraldevops/k8sVision/releases">Versões</a></li><li><a href="https://github.com/centraldevops/k8sVision/issues">Relatar um problema</a></li></ul>
 </div></footer>
 <script src="site.js"></script>
+<script src="vivo.js"></script>
 </body>
 </html>
