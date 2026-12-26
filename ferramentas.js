@@ -8,6 +8,12 @@ const nf = (n, d = 0) => n.toLocaleString(LINGUA, { maximumFractionDigits: d });
 const calmo = matchMedia('(prefers-reduced-motion: reduce)');
 
 document.addEventListener('click', e => { const m = document.querySelector('.idioma'); if (!m.contains(e.target)) m.open = false; });
+{
+  const b = document.querySelector('.abre'), n = $('menu'), por = s => { b.setAttribute('aria-expanded', s); n.classList.toggle('aberto', s); };
+  b.addEventListener('click', () => por(b.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', e => { if (!b.contains(e.target)) por(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && n.classList.contains('aberto')) { por(false); b.focus(); } });
+}
 
 /* ---------- Porto: simulador de queda de nó ---------- */
 const VAGAS = 12, NOS = 4;

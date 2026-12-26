@@ -23,7 +23,7 @@ const APPS = [
 // nome, sigla, cor, quantos nós e que fração das réplicas de produção
 const CLUSTERS = [['producao-demo', 'PD', '#7d5a2c', 6, 1], ['desenvol-demo', 'DD', '#2c5f8f', 3, .3], ['homologacao-demo', 'HD', '#6a4796', 4, .6]].map(([nome, sigla, cor, nos, parte]) => ({ nome, sigla, cor, nos, parte }));
 let atual = CLUSTERS[0];
-const VAGAS = 24, CPU_NO = 16000, MEM_NO = 65536;
+const VAGAS = 24, CPU_NO = 5000, MEM_NO = 32768;
 const TODOS = Array.from({ length: 6 }, (_, i) => ({ nome: `worker-0${i + 1}`, vivo: true, sistema: 1500 + i * 210 }));
 const nos = [...TODOS];
 const sufixo = () => Array.from({ length: 5 }, () => 'bcdfghjklmnpqrstvwxz2456789'[Math.random() * 27 | 0]).join('');
@@ -33,7 +33,7 @@ criarPods();
 const nomePod = p => `${p.app.nome}-${p.id}`;
 const doNo = n => pods.filter(p => p.no === n);
 const rodando = () => pods.filter(p => p.estado === 'Running');
-const historia = Array.from({ length: 48 }, (_, i) => [14 + Math.sin(i / 5) * 1.2, 18.5 + Math.sin(i / 9) * .6]);
+const historia = Array.from({ length: 48 }, (_, i) => [44 + Math.sin(i / 4) * 4 + Math.random() * 2, 37 + Math.sin(i / 9) * 1.2]);
 const eventos = [];
 let nEventos = 0;
 const LOGS = [['INFO', 'GET /api/produtos?pagina=2 200'], ['INFO', 'GET /api/produtos/8841 200'], ['DEBUG', T('cache: 212 chaves válidas')], ['INFO', 'POST /api/busca 200'], ['WARN', T('pool de conexões em 80%')], ['INFO', 'GET /health 200'], ['INFO', T('estoque sincronizado, 1.204 itens')]];
@@ -54,7 +54,7 @@ function verificacoes() {
   const mem = (rodando().reduce((s, p) => s + p.mem, 0) + vivos.reduce((s, n) => s + n.sistema, 0)) / (Math.max(vivos.length, 1) * MEM_NO) * 100;
   const n1 = !pend && (vivos.length - 1) * VAGAS >= total;
   const dif = cargas.length ? Math.max(...cargas) - Math.min(...cargas) : 0;
-  const reserva = 27 * nos.length / Math.max(vivos.length, 1);
+  const reserva = 52 * nos.length / Math.max(vivos.length, 1);
   const l = [
     [T('Todos os nós prontos'), !foraNo, T('{0}/{1} prontos', vivos.length, nos.length)],
     [T('Sem pressão de memória/disco'), true, T('nenhuma pressão')],
@@ -112,7 +112,8 @@ function pulsar() {
     a.fator = 1 + Math.sin(t + a.onda) * .16;
     a.fmem = 1 + Math.sin(t / 2 + a.onda) * (a.nome === 'catalogo' ? .1 : .05);
   }
-  for (const p of pods) { p.cpu = p.app.cpu * p.app.fator * (.8 + Math.random() * .4); p.mem = p.app.mem * p.app.fmem * (.97 + Math.random() * .06); }
+  const onda = 1 + Math.sin(tique / 4) * .1;
+  for (const p of pods) { p.cpu = p.app.cpu * p.app.fator * onda * (.8 + Math.random() * .4); p.mem = p.app.mem * p.app.fmem * (.97 + Math.random() * .06); }
   agendar();
   const v = verificacoes();
   historia.push([v.cpu, v.mem]); historia.shift();
@@ -173,7 +174,7 @@ function conectar(c) {
   pods.forEach(p => p.ponto.remove()); pods.length = 0; criarPods(); pontos();
   eventos.length = 0; $('dLogs').replaceChildren();
   evento('ok', T('{0} pronto', nos.at(-1).nome)); evento('ok', T('{0} pods em execução', pods.length)); evento('ok', T('Conectado a {0}', c.nome));
-  const v = verificacoes(); historia.forEach((h, i) => { h[0] = v.cpu + Math.sin(i / 5); h[1] = v.mem + Math.sin(i / 9) * .6; });
+  const v = verificacoes(); historia.forEach((h, i) => { h[0] = v.cpu + Math.sin(i / 4) * 4 + Math.random() * 2; h[1] = v.mem + Math.sin(i / 9) * 1.2; });
   marcarClusters();
   if (!$('v-logs').hidden) logar(9);
   pulsar();
@@ -190,7 +191,7 @@ const listas = [cartoes($('v-apps')), cartoes($('qApps'))];
 // No quadro da seção entram só quatro aplicações.
 listas[1] = listas[1].filter(c => ['catalogo', 'antifraude', 'busca', 'carrinho'].includes(c.a.nome) || (c.remove(), false));
 
-const linha = i => historia.map((h, x) => `${x ? 'L' : 'M'}${(x * 300 / 47).toFixed(1)} ${Math.max(4, 88 - (h[i] - 8) * 3.4).toFixed(1)}`).join('');
+const linha = i => historia.map((h, x) => `${x ? 'L' : 'M'}${(x * 300 / 47).toFixed(1)} ${Math.max(4, 88 - h[i] * 1.25).toFixed(1)}`).join('');
 function desenhar(v = verificacoes()) {
   const bom = v.ok === 11, k = $('kSaude');
   k.textContent = `${v.ok}/11`; k.className = bom ? 'ok' : v.ok > 8 ? 'av' : 'er';
@@ -257,7 +258,7 @@ abasD.forEach((b, i) => {
     const p = abasD[(i + d + 4) % 4]; tela(p.id.slice(2)); p.focus();
   });
 });
-let piloto = !calmo, pausado = calmo, passo = 0, espera = 4;
+let piloto = !calmo, pausado = calmo, passo = 1, espera = 2; // começa derrubando um nó
 const vistos = new Set();
 const botao = $('dPausa');
 const rotulo = () => { botao.textContent = pausado ? T('Continuar') : piloto ? T('Pausar') : T('Ver sozinho'); };
@@ -321,17 +322,20 @@ function quadros(v) {
   const max = Math.max(...linhas.map(x => x[1]), 1);
   fatias.forEach((f, i) => { const x = linhas[i]; f.style.visibility = x ? '' : 'hidden'; if (!x) return; f.n.textContent = x[0]; f.f.style.width = `${x[1] / max * 100}%`; f.v.textContent = gib(x[1]); f.className = x[2] ? 'fora' : ''; });
   const soma = l.reduce((s, p) => s + p.mem, 0) + noAtual.sistema;
-  $('qTotal').textContent = noAtual.vivo ? T('{0} em uso de 64 GiB, com {1}', gib(soma), por(l.length, 'pod', 'pods')) : T('Nó fora do ar');
+  $('qTotal').textContent = noAtual.vivo ? T('{0} em uso de 32 GiB, com {1}', gib(soma), por(l.length, 'pod', 'pods')) : T('Nó fora do ar');
 }
 
 /* ---------- Conversa com o assistente ---------- */
 const falas = [...document.querySelectorAll('#papo > *')];
 let rodada = 0;
-async function conversar() {
+// Na primeira vez a pergunta e as consultas já estão na tela, e só a resposta aparece aos poucos.
+const resposta = falas.slice(-2);
+async function conversar(primeira) {
   const eu = ++rodada, dormir = ms => new Promise(r => setTimeout(r, ms));
-  falas.forEach(f => f.classList.add('oculta'));
+  const partes = primeira ? resposta : falas;
+  partes.forEach(f => f.classList.add('oculta'));
   await dormir(500);
-  for (const f of falas) {
+  for (const f of partes) {
     if (eu !== rodada) return;
     f.classList.remove('oculta');
     const alvo = f.querySelector('[data-digita]');
@@ -345,7 +349,8 @@ $('repetir').addEventListener('click', () => { if (!calmo) conversar(); });
 const olho = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target); }), { threshold: .15 });
 [demo, ...document.querySelectorAll('.causa .quadro')].forEach(x => olho.observe(x));
 if (!calmo) {
-  const falar = new IntersectionObserver(es => { if (es[0].isIntersecting) { falar.disconnect(); conversar(); } }, { threshold: .5 });
+  const falar = new IntersectionObserver(es => { if (es[0].isIntersecting) { falar.disconnect(); conversar(true); } }, { threshold: .5 });
+  resposta.forEach(f => f.classList.add('oculta'));
   falar.observe($('papo'));
   const surgir = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('espera'); surgir.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.causa article>div,.ia .faixa>div,.lista>div,.telas,.notas>article,.sistemas>div,.duvidas details').forEach(x => {
